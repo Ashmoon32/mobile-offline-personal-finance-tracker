@@ -6,13 +6,12 @@
 // Bump this string whenever you change ANY cached file.
 // The browser compares service-worker.js byte-for-byte; a changed file triggers
 // a new install, and the old cache gets deleted in activate.
-const CACHE_NAME = 'finance-tracker-v2';
+const CACHE_NAME = 'finance-tracker-v3';
 
 // The exact list of files to store on install.
 // Every path is relative to service-worker.js's location (the project root).
 const APP_SHELL = [
   './',
-  './index.html',
   './manifest.json',
   './css/styles.css',
   './js/database.js',
@@ -65,7 +64,7 @@ self.addEventListener('fetch', (event) => {
   // always resolve to index.html so the app opens even offline.
   if (req.mode === 'navigate') {
     event.respondWith(
-      caches.match('./index.html').then((cached) => cached || fetch(req))
+      caches.match('./').then((cached) => cached || fetch(req))
     );
     return;
   }

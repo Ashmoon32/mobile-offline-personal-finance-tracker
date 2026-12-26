@@ -2,7 +2,7 @@
   "name": "Finance Tracker",
   "short_name": "Finance",
   "description": "Ashmoon personal offline finance tracker.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
