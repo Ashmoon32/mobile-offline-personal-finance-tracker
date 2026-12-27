@@ -385,6 +385,43 @@ setToday();
 route();
 
 // ============================================================
+// LAUNCH SPLASH: 1% -> 100% over ~2.4 seconds, then fade out
+// ============================================================
+(function runSplash() {
+  const splash = document.getElementById('splash-screen');
+  const fill   = document.getElementById('splash-fill');
+  const pctEl  = document.getElementById('splash-percent');
+
+  if (!splash) return;
+
+  const DURATION = 2400; // milliseconds (2.4 seconds)
+  const start = performance.now();
+
+  function tick(now) {
+    const elapsed = now - start;
+    const progress = Math.min(1, elapsed / DURATION);
+
+    // Start at 1% so it never shows 0%
+    const pct = Math.max(1, Math.round(progress * 100));
+
+    fill.style.width = pct + '%';
+    pctEl.textContent = pct + '%';
+
+    if (progress < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      // Hold 100% briefly, then fade out
+      setTimeout(() => {
+        splash.classList.add('is-hidden');
+        setTimeout(() => splash.remove(), 500);
+      }, 250);
+    }
+  }
+
+  requestAnimationFrame(tick);
+})();
+
+// ============================================================
 // PWA: register the Service Worker
 // ============================================================
 if ('serviceWorker' in navigator) {

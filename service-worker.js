@@ -6,7 +6,7 @@
 // Bump this string whenever you change ANY cached file.
 // The browser compares service-worker.js byte-for-byte; a changed file triggers
 // a new install, and the old cache gets deleted in activate.
-const CACHE_NAME = 'finance-tracker-v5';
+const CACHE_NAME = 'finance-tracker-v8';
 
 // The exact list of files to store on install.
 // Every path is relative to service-worker.js's location (the project root).
@@ -16,6 +16,7 @@ const APP_SHELL = [
   './css/styles.css',
   './js/database.js',
   './js/app.js',
+  './icons/ashmoon-logo.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
