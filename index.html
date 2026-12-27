@@ -8,122 +8,201 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Finance" />
+    <meta name="apple-mobile-web-app-title" content="Ashmoon" />
     <title>Ashmoon Finance Tracker</title>
 
     <link rel="manifest" href="./manifest.json" />
-    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
     <link rel="stylesheet" href="css/styles.css" />
 </head>
 
 <body class="bg-slate-100 text-slate-800 min-h-screen">
 
-    <!-- ===== APP CONTAINER ===== -->
     <div class="max-w-md mx-auto min-h-screen bg-white shadow-lg flex flex-col">
 
         <!-- ===== HEADER ===== -->
-        <header class="bg-slate-900 text-white px-4 py-4">
-            <h1 class="text-lg font-semibold">💰 Finance Tracker</h1>
-        </header>
-
-        <!-- ===== SUMMARY ===== -->
-        <section class="px-4 py-4 border-b border-slate-200">
-            <p class="text-sm text-slate-500">Balance</p>
-            <p id="balance" class="text-3xl font-bold text-slate-900">$0.00</p>
-
-            <div class="flex gap-4 mt-2 text-sm">
-                <div>
-                    <span class="text-slate-500">Income:</span>
-                    <span id="total-income" class="font-semibold text-green-600">$0.00</span>
-                </div>
-                <div>
-                    <span class="text-slate-500">Expense:</span>
-                    <span id="total-expense" class="font-semibold text-red-600">$0.00</span>
+        <header class="sticky top-0 z-20 bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <img src="./icons/icon-192.png" alt="Ashmoon" class="w-8 h-8 rounded-lg" />
+                <div class="leading-tight">
+                    <h1 class="text-base font-semibold">Ashmoon</h1>
+                    <p class="text-[10px] text-slate-400">Finance Tracker</p>
                 </div>
             </div>
-        </section>
+            <span id="page-title" class="text-xs text-slate-400">Dashboard</span>
+        </header>
 
-        <!-- ===== FORM ===== -->
-        <section class="px-4 py-4 border-b border-slate-200">
-            <form id="transaction-form" class="space-y-3">
+        <main class="flex-1 pb-28">
 
-                <!-- Type toggle -->
-                <div class="flex gap-2">
-                    <label class="flex-1">
-                        <input type="radio" name="type" value="expense" class="peer sr-only" checked />
-                        <div class="text-center py-2 rounded-lg border border-slate-300
-                        peer-checked:bg-red-500 peer-checked:text-white
-                        peer-checked:border-red-500 cursor-pointer text-sm font-medium">
-                            Expense
+            <!-- ===================================================== -->
+            <!-- VIEW: DASHBOARD                                       -->
+            <!-- ===================================================== -->
+            <section id="view-dashboard" class="view">
+
+                <!-- Summary -->
+                <div class="px-4 py-4 border-b border-slate-200">
+                    <p class="text-sm text-slate-500">Balance</p>
+                    <p id="balance" class="text-3xl font-bold text-slate-900">Ks 0</p>
+                    <div class="flex gap-4 mt-2 text-sm">
+                        <div>
+                            <span class="text-slate-500">Income:</span>
+                            <span id="total-income" class="font-semibold text-green-600">Ks 0</span>
                         </div>
-                    </label>
-                    <label class="flex-1">
-                        <input type="radio" name="type" value="income" class="peer sr-only" />
-                        <div class="text-center py-2 rounded-lg border border-slate-300
-                        peer-checked:bg-green-500 peer-checked:text-white
-                        peer-checked:border-green-500 cursor-pointer text-sm font-medium">
-                            Income
+                        <div>
+                            <span class="text-slate-500">Expense:</span>
+                            <span id="total-expense" class="font-semibold text-red-600">Ks 0</span>
                         </div>
-                    </label>
+                    </div>
                 </div>
 
-                <!-- Amount -->
-                <div>
-                    <label class="block text-sm text-slate-600 mb-1">Amount</label>
-                    <input type="number" id="amount" step="0.01" min="0.01" required class="w-full px-3 py-2 rounded-lg border border-slate-300
-                        focus:outline-none focus:ring-2 focus:ring-slate-900" />
+                <!-- Add form -->
+                <div class="px-4 py-4 border-b border-slate-200">
+                    <h2 class="text-sm font-semibold text-slate-600 mb-2">Add Transaction</h2>
+
+                    <form id="transaction-form" class="space-y-3">
+
+                        <!-- Type toggle -->
+                        <div class="flex gap-2">
+                            <label class="flex-1">
+                                <input type="radio" name="type" value="expense" class="peer sr-only" checked />
+                                <div class="text-center py-2 rounded-lg border border-slate-300
+                            peer-checked:bg-red-500 peer-checked:text-white
+                            peer-checked:border-red-500 cursor-pointer text-sm font-medium">
+                                    Expense
+                                </div>
+                            </label>
+                            <label class="flex-1">
+                                <input type="radio" name="type" value="income" class="peer sr-only" />
+                                <div class="text-center py-2 rounded-lg border border-slate-300
+                            peer-checked:bg-green-500 peer-checked:text-white
+                            peer-checked:border-green-500 cursor-pointer text-sm font-medium">
+                                    Income
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Amount (MMK) -->
+                        <div>
+                            <label class="block text-sm text-slate-600 mb-1">Amount (MMK)</label>
+                            <input type="number" id="amount" step="1" min="1" inputmode="numeric" placeholder="5000"
+                                required class="w-full px-3 py-2 rounded-lg border border-slate-300
+                            focus:outline-none focus:ring-2 focus:ring-slate-900" />
+                        </div>
+
+                        <!-- Category -->
+                        <div>
+                            <label class="block text-sm text-slate-600 mb-1">Category</label>
+                            <select id="category" class="w-full px-3 py-2 rounded-lg border border-slate-300
+                             focus:outline-none focus:ring-2 focus:ring-slate-900">
+                                <option value="Food">Food</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Bills">Bills</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Salary">Salary</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <!-- Date -->
+                        <div>
+                            <label class="block text-sm text-slate-600 mb-1">Date</label>
+                            <input type="date" id="date" required class="w-full px-3 py-2 rounded-lg border border-slate-300
+                            focus:outline-none focus:ring-2 focus:ring-slate-900" />
+                        </div>
+
+                        <!-- Note -->
+                        <div>
+                            <label class="block text-sm text-slate-600 mb-1">Note (optional)</label>
+                            <input type="text" id="note" maxlength="100" class="w-full px-3 py-2 rounded-lg border border-slate-300
+                            focus:outline-none focus:ring-2 focus:ring-slate-900" />
+                        </div>
+
+                        <p id="form-error" class="hidden text-xs text-red-600"></p>
+
+                        <button type="submit" class="w-full bg-slate-900 text-white py-2.5 rounded-lg
+                           font-medium active:scale-[0.98] transition">
+                            Add Transaction
+                        </button>
+                    </form>
                 </div>
 
-                <!-- Category -->
-                <div>
-                    <label class="block text-sm text-slate-600 mb-1">Category</label>
-                    <select id="category" class="w-full px-3 py-2 rounded-lg border border-slate-300
+                <!-- Recent (latest 5) -->
+                <div class="px-4 py-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <h2 class="text-sm font-semibold text-slate-600">Recent Transactions</h2>
+                        <a href="#/history" class="text-xs text-emerald-600 font-medium">View all →</a>
+                    </div>
+                    <ul id="recent-list" class="space-y-2"></ul>
+                    <p id="recent-empty" class="text-center text-slate-400 text-sm py-6">
+                        No transactions yet.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ===================================================== -->
+            <!-- VIEW: HISTORY                                         -->
+            <!-- ===================================================== -->
+            <section id="view-history" class="view hidden">
+
+                <div class="px-4 py-4 border-b border-slate-200 flex gap-2">
+                    <select id="history-type" class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-sm
                          focus:outline-none focus:ring-2 focus:ring-slate-900">
-                        <option value="Food">Food</option>
-                        <option value="Transport">Transport</option>
-                        <option value="Bills">Bills</option>
-                        <option value="Shopping">Shopping</option>
-                        <option value="Salary">Salary</option>
-                        <option value="Other">Other</option>
+                        <option value="all">All types</option>
+                        <option value="expense">Expense</option>
+                        <option value="income">Income</option>
                     </select>
+                    <button id="history-sort" type="button" class="px-3 py-2 rounded-lg border border-slate-300 text-sm font-medium
+                         active:scale-[0.98] transition">
+                        Newest first
+                    </button>
                 </div>
 
-                <!-- Date -->
-                <div>
-                    <label class="block text-sm text-slate-600 mb-1">Date</label>
-                    <input type="date" id="date" required class="w-full px-3 py-2 rounded-lg border border-slate-300
-                        focus:outline-none focus:ring-2 focus:ring-slate-900" />
+                <div class="px-4 py-4">
+                    <ul id="history-list" class="space-y-2"></ul>
+                    <p id="history-empty" class="text-center text-slate-400 text-sm py-6">
+                        No transactions match.
+                    </p>
                 </div>
+            </section>
 
-                <!-- Note -->
-                <div>
-                    <label class="block text-sm text-slate-600 mb-1">Note (optional)</label>
-                    <input type="text" id="note" maxlength="100" class="w-full px-3 py-2 rounded-lg border border-slate-300
-                        focus:outline-none focus:ring-2 focus:ring-slate-900" />
+            <!-- ===================================================== -->
+            <!-- VIEW: STATS                                           -->
+            <!-- ===================================================== -->
+            <section id="view-stats" class="view hidden">
+                <div class="px-4 py-4">
+                    <h2 class="text-sm font-semibold text-slate-600 mb-3">Monthly Summary</h2>
+                    <div id="stats-list" class="space-y-3"></div>
+                    <p id="stats-empty" class="text-center text-slate-400 text-sm py-6">
+                        No data yet.
+                    </p>
                 </div>
+            </section>
 
-                <button type="submit" class="w-full bg-slate-900 text-white py-2.5 rounded-lg
-                       font-medium active:scale-[0.98] transition">
-                    Add Transaction
-                </button>
-            </form>
-        </section>
+        </main>
 
-        <!-- ===== LIST ===== -->
-        <section class="px-4 py-4 flex-1">
-            <h2 class="text-sm font-semibold text-slate-600 mb-2">Recent Transactions</h2>
-            <ul id="transaction-list" class="space-y-2">
-                <!-- Filled dynamically by app.js -->
-            </ul>
-            <p id="empty-state" class="text-center text-slate-400 text-sm py-6">
-                No transactions yet.
-            </p>
-        </section>
+        <!-- ===== BOTTOM NAV ===== -->
+        <nav class="fixed bottom-0 inset-x-0 z-30 border-t border-slate-200 bg-white"
+            style="padding-bottom: env(safe-area-inset-bottom);">
+            <div class="max-w-md mx-auto grid grid-cols-3">
+                <a href="#/dashboard" data-nav="dashboard"
+                    class="flex flex-col items-center py-2 text-xs text-slate-400">
+                    <span class="text-lg leading-none">🏠</span>
+                    Home
+                </a>
+                <a href="#/history" data-nav="history" class="flex flex-col items-center py-2 text-xs text-slate-400">
+                    <span class="text-lg leading-none">📜</span>
+                    History
+                </a>
+                <a href="#/stats" data-nav="stats" class="flex flex-col items-center py-2 text-xs text-slate-400">
+                    <span class="text-lg leading-none">📊</span>
+                    Stats
+                </a>
+            </div>
+        </nav>
 
     </div>
 
-    <!-- ===== SCRIPTS ===== -->
-    <!-- db.js MUST load first: app.js depends on its functions -->
     <script src="js/database.js"></script>
     <script src="js/app.js"></script>
 </body>

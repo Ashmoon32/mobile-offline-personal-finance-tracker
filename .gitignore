@@ -1,3 +1,7 @@
 # tailwind binary for development 
 tailwindcss
 tailwindcss.exe
+
+# development icon generate tools
+tools
+tools/icon-generator.html
