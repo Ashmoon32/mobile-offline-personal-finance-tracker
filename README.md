@@ -2,7 +2,7 @@
 
 **Your personal offline finance tracker — in your pocket.**
 
-**🔗 Live App:** [https://5c6d0727.ashmoon32-personal-finance-tracker.pages.dev/](Ashmoon Mobile Offline Personal Finance Tracker)
+**🔗 Live App:** [Ashmoon Offline Personal Finance Tracker PWA](https://bb11856d.ashmoon32-personal-finance-tracker.pages.dev)
 
 ---
 
